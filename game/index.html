@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<!--
+  Echo Gallery — a spot-the-difference game for make.fun.
+
+  A quiet museum after closing time: six paintings hang in pairs, the
+  Original and its Echo, and a few details in each Echo have drifted.
+  Everything is painted at runtime by the modules in ./src/ onto one
+  canvas. No build step, no dependencies, no network requests, so the
+  folder plays offline and straight off the disk.
+  Append ?selftest=1 to run the built-in checks instead of playing.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Echo Gallery: six museum paintings, each with a near-identical twin. Ring every drifted detail before the gallery lights dim.">
+<title>Echo Gallery — spot the difference</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; min-height: 100%; }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 10px;
+    background:
+      radial-gradient(900px 500px at 18% 0%, rgba(212, 175, 55, .14), transparent 60%),
+      radial-gradient(1100px 650px at 82% 110%, rgba(38, 92, 96, .35), transparent 65%),
+      linear-gradient(160deg, #14201f 0%, #0b1414 55%, #070d0e 100%);
+    font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+    color: #e9dfc8;
+  }
+  main { width: 1280px; max-width: 100%; }
+  canvas#stage {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #10201e;
+    border: 1px solid rgba(212, 175, 55, .45);
+    border-radius: 10px;
+    box-shadow: 0 22px 60px rgba(0, 0, 0, .65), inset 0 0 0 1px rgba(0, 0, 0, .4);
+    cursor: crosshair;
+    touch-action: manipulation;
+  }
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+    justify-content: space-between;
+    padding: 9px 4px 0;
+    font-size: 13.5px;
+    font-style: italic;
+    color: #a99e83;
+  }
+  footer strong { color: #d4af37; font-style: normal; letter-spacing: .04em; }
+  footer kbd {
+    font-family: inherit;
+    font-style: normal;
+    color: #e9dfc8;
+    border: 1px solid rgba(233, 223, 200, .35);
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    padding: 0 5px;
+  }
+  #test-output { display: none; white-space: pre-wrap; font-family: ui-monospace, monospace; }
+  noscript p { text-align: center; color: #d4af37; }
+</style>
+</head>
+<body>
+<main>
+  <canvas id="stage" width="1280" height="800" aria-label="Echo Gallery board: two framed paintings side by side; click where the Echo painting differs from the Original"></canvas>
+  <footer>
+    <span><strong>Echo Gallery</strong> — every painting here has a twin, and every twin is lying about something</span>
+    <span>Click either painting &middot; <kbd>H</kbd> hint &middot; <kbd>P</kbd> pause &middot; <kbd>M</kbd> mute &middot; <kbd>R</kbd> restart &middot; <kbd>Esc</kbd> gallery</span>
+  </footer>
+  <noscript><p>Echo Gallery needs JavaScript — the paintings are drawn and played entirely in your browser.</p></noscript>
+  <div id="test-output"></div>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
